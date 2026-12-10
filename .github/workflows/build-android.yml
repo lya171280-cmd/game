@@ -91,7 +91,7 @@ jobs:
         run: ~/godot/godot --headless --path . --import || true
 
       - name: Headless smoke test
-        run: ~/godot/godot --headless --path . --script tools/smoke_test.gd
+        run: ~/godot/godot --headless --path . tools/smoke_test.tscn
 
       - name: Export APK
         run: |

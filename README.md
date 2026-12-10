@@ -40,7 +40,7 @@ export_presets.cfg   "Android ARM64" preset
 ```bash
 godot --path . --import          # first import
 godot --path .                   # play in the editor / game window
-godot --headless --path . --script tools/smoke_test.gd   # headless test suite
+godot --headless --path . tools/smoke_test.tscn   # headless test suite
 ```
 
 ## Build the APK
