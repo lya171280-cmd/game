@@ -17,6 +17,7 @@ var _shake := 0.0
 var _hud_ready := false
 
 func _ready() -> void:
+	EnvironmentBuilder.build(self)
 	Game.run_started.connect(_on_run_started)
 	Game.run_ended.connect(_on_run_ended)
 	Game.lives_changed.connect(_on_lives_changed)
