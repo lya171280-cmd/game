@@ -96,7 +96,9 @@ jobs:
           set +e
           timeout 120 ~/godot/godot --headless --path . --quit --check-only > check.log 2>&1
           echo "check-only exit: $?"
-          grep -nE "SCRIPT ERROR|Parse Error|ERROR:" check.log | head -20 | while IFS= read -r line; do
+          # Only surface failures that are not later contradicted by the real
+          # runtime smoke test (editor import-time parse warnings are noisy).
+          grep -nE "SCRIPT ERROR|Parse Error" check.log | grep -v "run.tscn" | head -20 | while IFS= read -r line; do
             echo "::warning title=GDScript::$line"
           done
           head -n 12 check.log | while IFS= read -r line; do

@@ -7,8 +7,6 @@
 
 [node name="Run" type="Node3D"]
 script = ExtResource("1_run")
-camera_height = 4.2
-camera_distance = 7.4
 
 [node name="CameraRig" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 7.4)
