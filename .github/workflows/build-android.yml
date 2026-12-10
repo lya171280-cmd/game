@@ -90,6 +90,16 @@ jobs:
       - name: Import project
         run: ~/godot/godot --headless --path . --import || true
 
+      - name: Capture gameplay screenshots (Xvfb + software GL)
+        continue-on-error: true
+        shell: bash
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0
+          timeout 240 xvfb-run -a ~/godot/godot --path . --rendering-driver opengl3 -- --screenshot \
+            > shots.log 2>&1 || true
+          grep -E "SHOT_SAVED|SCREENSHOTS_DONE|ERROR" shots.log | head -20 || true
+          ls -la docs/screenshots 2>/dev/null || true
+
       - name: Check GDScript at runtime (compile errors -> annotations)
         shell: bash
         run: |
@@ -143,6 +153,7 @@ jobs:
           path: |
             export/sun_runner.apk
             export/SHA256SUMS.txt
+            docs/screenshots/*.png
           if-no-files-found: error
 
       # Always publish a downloadable release. A version tag produces a proper
@@ -169,3 +180,4 @@ jobs:
           files: |
             export/sun_runner.apk
             export/SHA256SUMS.txt
+            docs/screenshots/*.png

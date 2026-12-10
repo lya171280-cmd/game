@@ -17,6 +17,9 @@ func _ready() -> void:
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_run_smoke_test.call_deferred()
 		return
+	if "--screenshot" in OS.get_cmdline_user_args():
+		_take_screenshots.call_deferred()
+		return
 	bar.max_value = float(WARMUP.size())
 	var done := 0
 	for path in WARMUP:
@@ -45,3 +48,7 @@ func _run_smoke_test() -> void:
 		print("SMOKE_TEST_RESULT=FAIL (could not load smoke scene)")
 		get_tree().quit(1)
 		return
+
+func _take_screenshots() -> void:
+	await get_tree().process_frame
+	get_tree().change_scene_to_file("res://tools/screenshot.tscn")
