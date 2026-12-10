@@ -12,8 +12,20 @@ signal combo_changed(combo: int, multiplier: float)
 signal coins_changed(coins: int)
 signal lives_changed(lives: int)
 signal speed_tier_changed(tier: int, speed: float)
+signal chapter_changed(index: int, theme: Dictionary)
 
 enum RunState { IDLE, RUNNING, PAUSED, DEAD }
+enum Mode { CLASSIC, SPRINT, ZEN }
+
+## Mode rules. CLASSIC = endless with lives; SPRINT = 500 m time attack,
+## hard crash (one life) and 25% score bonus; ZEN = no hazards, no lives.
+const MODES := {
+	Mode.CLASSIC: {"id": "classic", "name": "CLASSIC", "lives": 3, "hazards": true, "goal": 0.0, "score_bonus": 1.0},
+	Mode.SPRINT: {"id": "sprint", "name": "SPRINT 500M", "lives": 1, "hazards": true, "goal": 500.0, "score_bonus": 1.25},
+	Mode.ZEN: {"id": "zen", "name": "ZEN", "lives": 99, "hazards": false, "goal": 0.0, "score_bonus": 0.75},
+}
+
+const ChapterTheme = preload("res://scripts/core/chapter_theme.gd")
 
 const BASE_SPEED := 14.0
 const MAX_SPEED := 46.0
@@ -29,6 +41,8 @@ var lives: int = MAX_LIVES
 var combo: int = 0
 var combo_timer: float = 0.0
 var speed_tier: int = 0
+var chapter: int = 0
+var mode: int = Mode.CLASSIC
 var distance: float = 0.0
 
 var _best_score: int = 0
@@ -45,20 +59,32 @@ func _process(delta: float) -> void:
 		if combo_timer <= 0.0:
 			_reset_combo()
 
+func set_mode(new_mode: int) -> void:
+	mode = clampi(new_mode, 0, MODES.size() - 1)
+
+func mode_rules() -> Dictionary:
+	return MODES.get(mode, MODES[Mode.CLASSIC])
+
+func is_zen() -> bool:
+	return bool(mode_rules()["hazards"]) == false
+
 func start_run() -> void:
 	state = RunState.RUNNING
+	lives = int(mode_rules()["lives"])
 	score = 0
 	coins = 0
-	lives = MAX_LIVES
+	lives = int(mode_rules()["lives"])
 	combo = 0
 	combo_timer = 0.0
 	speed_tier = 0
+	chapter = 0
 	distance = 0.0
 	run_started.emit()
 	score_changed.emit(score, 0)
 	coins_changed.emit(coins)
 	lives_changed.emit(lives)
 	speed_tier_changed.emit(speed_tier, current_speed())
+	chapter_changed.emit(0, ChapterTheme.get_theme(0))
 
 func end_run(reason: String = "crashed") -> void:
 	if state == RunState.DEAD:
@@ -75,9 +101,21 @@ func end_run(reason: String = "crashed") -> void:
 func current_speed() -> float:
 	return minf(BASE_SPEED + float(speed_tier) * SPEED_PER_TIER, MAX_SPEED)
 
+func theme() -> Dictionary:
+	return ChapterTheme.get_theme(chapter)
+
 func add_distance(metres: float) -> void:
 	distance += metres
 	_add_score(int(metres * 10.0))
+	# SPRINT ends when the goal distance is reached.
+	var goal := float(mode_rules()["goal"])
+	if goal > 0.0 and distance >= goal:
+		end_run("finished")
+		return
+	var next_chapter: int = ChapterTheme.index_for_distance(distance)
+	if next_chapter != chapter:
+		chapter = next_chapter
+		chapter_changed.emit(chapter, theme())
 	var target_tier := int(distance / TIER_SCORE_STEP)  # distance-based steps
 	if target_tier > speed_tier and current_speed() < MAX_SPEED:
 		speed_tier = target_tier
@@ -86,9 +124,9 @@ func add_distance(metres: float) -> void:
 func _add_score(amount: int, apply_combo: bool = true) -> void:
 	if state != RunState.RUNNING or amount == 0:
 		return
-	var gained := amount
+	var gained := int(round(float(amount) * float(mode_rules()["score_bonus"])))
 	if apply_combo and combo > 1:
-		gained = int(round(float(amount) * combo_multiplier()))
+		gained = int(round(float(gained) * combo_multiplier()))
 	score += gained
 	score_changed.emit(score, gained)
 
@@ -119,7 +157,7 @@ func _reset_combo() -> void:
 	combo_changed.emit(combo, combo_multiplier())
 
 func take_hit() -> void:
-	if state != RunState.RUNNING:
+	if state != RunState.RUNNING or is_zen():
 		return
 	lives -= 1
 	lives_changed.emit(lives)

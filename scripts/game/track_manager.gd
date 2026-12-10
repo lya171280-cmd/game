@@ -10,6 +10,7 @@ signal obstacle_hit(node: Node3D)
 signal coin_taken(node: Node3D)
 signal chunk_cleared(index: int)
 
+const ChapterTheme = preload("res://scripts/core/chapter_theme.gd")
 const CHUNK_COUNT := 7
 const CHUNK_LENGTH := 24.0
 const LANE_WIDTH := 2.2
@@ -107,7 +108,7 @@ func _pick_pattern() -> Dictionary:
 func _populate(chunk: TrackChunk, safe: bool = false) -> void:
 	var pattern := _pick_pattern()
 
-	if not safe:
+	if not safe and not Game.is_zen():
 		for o in pattern["obstacles"]:
 			var scene: PackedScene = _obstacle_scenes.get(str(o["type"]), null)
 			if scene == null:
@@ -115,7 +116,8 @@ func _populate(chunk: TrackChunk, safe: bool = false) -> void:
 			var inst: Node3D = scene.instantiate()
 			chunk.add_child(inst)
 			inst.position = Vector3(_lane_x(int(o["lane"])), 0.0, -float(o["z"]))
-			chunk.obstacles.append(inst)
+			if randf() <= float(Game.theme().get("hazard_bias", 1.0)):
+				chunk.obstacles.append(inst)
 			var area: Area3D = inst.get_node_or_null("HitBox")
 			if area != null:
 				area.body_entered.connect(_on_obstacle_body.bind(inst), CONNECT_DEFERRED)

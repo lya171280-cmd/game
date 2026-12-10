@@ -7,6 +7,8 @@ extends Node
 ## Failures are also emitted as GitHub Actions ::error:: annotations so CI
 ## surfaces them without needing the raw job log.
 
+const ChapterTheme = preload("res://scripts/core/chapter_theme.gd")
+
 var failures: Array[String] = []
 var checks := 0
 var _ci := false
@@ -55,6 +57,7 @@ func _check_scenes() -> void:
 		"res://scenes/ui/leaderboard.tscn",
 		"res://scenes/ui/settings.tscn",
 		"res://scenes/ui/touch_controls.tscn",
+		"res://scenes/ui/shop.tscn",
 		"res://scenes/game/run.tscn",
 		"res://scenes/game/player.tscn",
 		"res://scenes/game/track_chunk.tscn",
@@ -134,6 +137,24 @@ func _check_run_tick() -> void:
 			_ok("run: coin collection")
 		else:
 			_fail("run: coin collection", str(Game.coins))
+	# Modes: zen must be hazard-free, sprint must stop at its goal.
+	Game.set_mode(Game.Mode.ZEN)
+	if Game.is_zen():
+		_ok("mode: zen disables hazards")
+	else:
+		_fail("mode: zen disables hazards")
+	Game.set_mode(Game.Mode.SPRINT)
+	if is_equal_approx(float(Game.mode_rules()["goal"]), 500.0):
+		_ok("mode: sprint goal is 500 m")
+	else:
+		_fail("mode: sprint goal")
+	Game.set_mode(Game.Mode.CLASSIC)
+
+	# Chapters rotate with distance.
+	if ChapterTheme.index_for_distance(0.0) == 0 and ChapterTheme.index_for_distance(900.0) != 0:
+		_ok("chapters: rotate with distance")
+	else:
+		_fail("chapters: rotate with distance")
 	run.queue_free()
 	await get_tree().process_frame
 

@@ -5,6 +5,9 @@ extends Node3D
 ## run, react to Game signals, and end the run gracefully. Keeping this thin
 ## makes it easy to test with a headless harness (see tools/smoke_test.gd).
 
+const ChapterTheme = preload("res://scripts/core/chapter_theme.gd")
+const EnvironmentBuilder = preload("res://scripts/world/environment_builder.gd")
+
 @onready var player: CharacterBody3D = $Player
 @onready var track: Node3D = $Track
 @onready var camera: Camera3D = $CameraRig/Camera3D
@@ -21,6 +24,7 @@ func _ready() -> void:
 	Game.run_started.connect(_on_run_started)
 	Game.run_ended.connect(_on_run_ended)
 	Game.lives_changed.connect(_on_lives_changed)
+	Game.chapter_changed.connect(_on_chapter_changed)
 	track.obstacle_hit.connect(_on_obstacle_hit)
 	track.coin_taken.connect(_on_coin_taken)
 	track.chunk_cleared.connect(_on_chunk_cleared)
@@ -51,7 +55,7 @@ func _on_chunk_cleared(_index: int) -> void:
 	SaveGame.record_stat("obstacles_dodged")
 
 func _on_coin_taken(_coin: Node3D) -> void:
-	Game.collect_coin()
+	Game.collect_coin(int(Game.theme().get("coin_value", 25)))
 	Audio.play_sfx("coin")
 
 func _on_obstacle_hit(_obstacle: Node3D) -> void:
@@ -71,6 +75,10 @@ func _on_player_crashed(_obstacle: Node3D) -> void:
 
 func _on_lives_changed(_lives: int) -> void:
 	pass
+
+func _on_chapter_changed(_index: int, theme: Dictionary) -> void:
+	EnvironmentBuilder.apply_theme(theme)
+	UI.toast(str(theme.get("name", "NEW AREA")), Color(1, 0.85, 0.55))
 
 func _on_run_ended(reason: String, final_score: int) -> void:
 	track.stop()

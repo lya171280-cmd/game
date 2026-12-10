@@ -15,10 +15,22 @@ func _ready() -> void:
 	%PlayButton.pressed.connect(_on_play)
 	%LeaderboardButton.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/leaderboard.tscn"))
 	%SettingsButton.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/settings.tscn"))
+	%ShopButton.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/shop.tscn"))
+	%ModeClassic.pressed.connect(_select_mode.bind(Game.Mode.CLASSIC))
+	%ModeSprint.pressed.connect(_select_mode.bind(Game.Mode.SPRINT))
+	%ModeZen.pressed.connect(_select_mode.bind(Game.Mode.ZEN))
+	_select_mode(Game.mode)
 	%NameButton.pressed.connect(_on_rename)
 	_on_net_status(Net.is_online())
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.35)
+
+func _select_mode(mode: int) -> void:
+	Game.set_mode(mode)
+	%ModeClassic.button_pressed = mode == Game.Mode.CLASSIC
+	%ModeSprint.button_pressed = mode == Game.Mode.SPRINT
+	%ModeZen.button_pressed = mode == Game.Mode.ZEN
+	%PlayButton.text = "PLAY • " + str(Game.mode_rules()["name"])
 
 func _on_net_status(online: bool) -> void:
 	%OnlineBadge.text = "ONLINE" if online else "OFFLINE"

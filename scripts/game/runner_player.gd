@@ -53,11 +53,37 @@ func _ready() -> void:
 	if _model != null:
 		_anim = _find_animation_player(_model)
 		_play("idle")
+	_apply_skin()
 	if _collider != null and _collider.shape is CapsuleShape3D:
 		_capsule = _collider.shape
 		_base_capsule_height = _capsule.height
 	_lane_target_x = _lane_x(lane)
 	position.x = _lane_target_x
+
+const SKIN_TINTS := {
+	"default": Color(1, 1, 1),
+	"mint": Color(0.55, 1.0, 0.82),
+	"ember": Color(1.0, 0.45, 0.32),
+	"ghost": Color(0.72, 0.82, 1.0),
+}
+
+func _apply_skin() -> void:
+	if _model == null:
+		return
+	var tint: Color = SKIN_TINTS.get(SaveGame.equipped_skin(), Color.WHITE)
+	for mesh in _find_meshes(_model):
+		var mat := mesh.get_active_material(0)
+		if mat is StandardMaterial3D:
+			var dup: StandardMaterial3D = mat.duplicate()
+			dup.albedo_color = tint
+			mesh.set_surface_override_material(0, dup)
+
+func _find_meshes(root: Node, out: Array[MeshInstance3D] = []) -> Array[MeshInstance3D]:
+	if root is MeshInstance3D:
+		out.append(root)
+	for child in root.get_children():
+		_find_meshes(child, out)
+	return out
 
 func _find_animation_player(root: Node) -> AnimationPlayer:
 	if root is AnimationPlayer:
