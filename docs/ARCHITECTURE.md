@@ -56,3 +56,12 @@ or `NET_URL` / `NET_KEY` env vars. **No keys in the repo.**
 
 `tools/smoke_test.gd` runs headless: scene inventory, save round-trip, 120 physics
 ticks of the real track, coin collection. Exit code 1 on any failure.
+
+## Screenshots in CI
+
+`tools/screenshot.gd` renders real frames of `run.tscn`. The workflow installs
+Xvfb + Mesa software GL, runs
+`xvfb-run -a godot --path . --rendering-driver opengl3 -- --screenshot`,
+and publishes `docs/screenshots/*.png` with the build (artifact + release).
+Capturing four early frames keeps the job short and reliable on CI runners
+without a GPU.

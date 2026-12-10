@@ -5,7 +5,7 @@ extends Node
 ## (and get published with the build).
 
 const OUT_DIR := "res://docs/screenshots/"
-const SHOTS := [18, 60, 150, 260]  # frame numbers to capture
+const SHOTS := [12, 20, 30, 45]  # frame numbers to capture
 
 var _frame := 0
 var _run: Node
