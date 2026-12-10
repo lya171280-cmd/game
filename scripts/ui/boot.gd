@@ -15,7 +15,7 @@ const WARMUP := [
 func _ready() -> void:
 	# CI / local test hook: `godot --headless --path . -- --smoke-test`
 	if "--smoke-test" in OS.get_cmdline_user_args():
-		get_tree().change_scene_to_file("res://tools/smoke_test.tscn")
+		_run_smoke_test()
 		return
 	bar.max_value = float(WARMUP.size())
 	var done := 0
@@ -36,3 +36,17 @@ func _ready() -> void:
 	status.text = "Ready"
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+
+func _run_smoke_test() -> void:
+	var err := get_tree().change_scene_to_file("res://tools/smoke_test.tscn")
+	print("SMOKE_BOOT_ERR=", err)
+	if err != OK:
+		print("SMOKE_TEST_RESULT=FAIL (could not load smoke scene)")
+		get_tree().quit(1)
+		return
+	# Failsafe: never let a broken test hang a CI runner.
+	get_tree().create_timer(75.0).timeout.connect(func():
+		printerr("smoke test watchdog fired")
+		print("SMOKE_TEST_RESULT=FAIL (watchdog)")
+		get_tree().quit(3)
+	)

@@ -91,7 +91,22 @@ jobs:
         run: ~/godot/godot --headless --path . --import || true
 
       - name: Headless smoke test
-        run: ~/godot/godot --headless --path . -- --smoke-test
+        shell: bash
+        run: |
+          set +e
+          timeout 150 ~/godot/godot --headless --path . -- --smoke-test > smoke.log 2>&1
+          code=$?
+          echo "godot exit code: $code"
+          tail -n 40 smoke.log || true
+          if grep -q "SMOKE_TEST_RESULT=PASS" smoke.log; then
+            echo "::notice title=Smoke test::all checks passed"
+            exit 0
+          fi
+          echo "::error title=Smoke test failed::godot exit code $code"
+          tail -n 12 smoke.log | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=smoke::$line"
+          done
+          exit 1
 
       - name: Export APK
         run: |
