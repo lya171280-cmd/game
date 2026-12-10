@@ -22,6 +22,10 @@ func _process(_delta: float) -> void:
 	if _frame in SHOTS:
 		await RenderingServer.frame_post_draw
 		var img := get_viewport().get_texture().get_image()
+		# Keep the annotated copy small (CI annotations are capped at 4096 chars).
+		if img.get_width() > 360:
+			var h := int(round(360.0 * img.get_height() / img.get_width() / 2.0) * 2.0)
+			img.resize(360, h, Image.INTERPOLATE_BILINEAR)
 		var path := "%sshot_%02d.png" % [OUT_DIR, _frame]
 		var err := img.save_png(path)
 		print("SHOT_SAVED=", path, " err=", err, " size=", img.get_size())
