@@ -13,6 +13,10 @@ const WARMUP := [
 ]
 
 func _ready() -> void:
+	# CI / local test hook: `godot --headless --path . -- --smoke-test`
+	if "--smoke-test" in OS.get_cmdline_user_args():
+		get_tree().change_scene_to_file("res://tools/smoke_test.tscn")
+		return
 	bar.max_value = float(WARMUP.size())
 	var done := 0
 	for path in WARMUP:

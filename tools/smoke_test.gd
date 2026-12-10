@@ -14,6 +14,12 @@ var _ci := false
 func _ready() -> void:
 	_ci = OS.get_environment("GITHUB_ACTIONS") == "true"
 	print("== SUN RUNNER smoke test ==")
+	get_tree().create_timer(60.0).timeout.connect(func():
+		printerr("watchdog: smoke test timed out")
+		if _ci:
+			print("::error title=Smoke test::watchdog timeout")
+		get_tree().quit(2)
+	)
 	await get_tree().process_frame
 	_check_autoloads()
 	_check_scenes()
