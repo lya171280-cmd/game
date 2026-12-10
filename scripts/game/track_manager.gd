@@ -138,12 +138,14 @@ func _on_obstacle_body(body: Node, obstacle: Node3D) -> void:
 		body.crash(obstacle)
 
 func _on_coin_body(body: Node, coin: Node3D) -> void:
-	if body is CharacterBody3D and not coin.get_meta("taken", false):
-		coin.set_meta("taken", true)
-		coin_taken.emit(coin)
-		coin.queue_free()
-		if coin in (coin.get_parent() as TrackChunk).coins:
-			(coin.get_parent() as TrackChunk).coins.erase(coin)
+	if not (body is CharacterBody3D) or coin.get_meta("taken", false):
+		return
+	coin.set_meta("taken", true)
+	var chunk := coin.get_parent()
+	if chunk is TrackChunk:
+		chunk.coins.erase(coin)
+	coin_taken.emit(coin)
+	coin.queue_free()
 
 func _lane_x(index: int) -> float:
 	return (float(index) - 1.0) * LANE_WIDTH

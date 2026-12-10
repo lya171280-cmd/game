@@ -63,6 +63,7 @@ func _on_player_crashed(_obstacle: Node3D) -> void:
 		if Game.state == Game.RunState.RUNNING:
 			player.reset_for_new_run()
 			player.input_enabled = true
+			track.active = true
 			UI.toast("Ouch! %d lives left" % Game.lives, Color(1, 0.55, 0.45))
 	else:
 		_end_run()
@@ -77,7 +78,7 @@ func _on_run_ended(reason: String, final_score: int) -> void:
 	Audio.stop_music()
 	Net.submit_score(final_score, Game.coins, Game.distance)
 	await get_tree().create_timer(0.45).timeout
-	change_scene_to_file("res://scenes/ui/game_over.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/game_over.tscn")
 
 func _end_run() -> void:
 	Game.end_run("crashed")
