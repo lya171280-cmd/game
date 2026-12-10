@@ -15,7 +15,7 @@ const WARMUP := [
 func _ready() -> void:
 	# CI / local test hook: `godot --headless --path . -- --smoke-test`
 	if "--smoke-test" in OS.get_cmdline_user_args():
-		_run_smoke_test()
+		_run_smoke_test.call_deferred()
 		return
 	bar.max_value = float(WARMUP.size())
 	var done := 0
@@ -38,6 +38,7 @@ func _ready() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _run_smoke_test() -> void:
+	await get_tree().process_frame
 	var err := get_tree().change_scene_to_file("res://tools/smoke_test.tscn")
 	print("SMOKE_BOOT_ERR=", err)
 	if err != OK:

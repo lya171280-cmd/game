@@ -90,6 +90,19 @@ jobs:
       - name: Import project
         run: ~/godot/godot --headless --path . --import || true
 
+      - name: Check GDScript at runtime (compile errors -> annotations)
+        shell: bash
+        run: |
+          set +e
+          timeout 120 ~/godot/godot --headless --path . --quit --check-only > check.log 2>&1
+          echo "check-only exit: $?"
+          grep -nE "SCRIPT ERROR|Parse Error|ERROR:" check.log | head -20 | while IFS= read -r line; do
+            echo "::warning title=GDScript::$line"
+          done
+          head -n 12 check.log | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::notice title=check::$line"
+          done
+
       - name: Headless smoke test
         shell: bash
         run: |

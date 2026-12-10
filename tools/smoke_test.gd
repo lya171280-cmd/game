@@ -7,7 +7,7 @@ extends Node
 ## Failures are also emitted as GitHub Actions ::error:: annotations so CI
 ## surfaces them without needing the raw job log.
 
-var failures: PackedStringArray = []
+var failures: Array[String] = []
 var checks := 0
 var _ci := false
 
