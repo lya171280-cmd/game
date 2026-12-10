@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bgate000001"]
+
+[ext_resource type="Script" path="res://scripts/game/obstacle.gd" id="1_obs"]
+[ext_resource type="PackedScene" path="res://assets/models/block-coin.glb" id="2_mesh"]
+
+[sub_resource type="BoxShape3D" id="BoxBody"]
+size = Vector3(2.4, 0.55, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxArea"]
+size = Vector3(2.6, 1.0, 1.8)
+
+[node name="ObstacleGate" type="Node3D"]
+script = ExtResource("1_obs")
+
+[node name="Mesh" parent="." instance=ExtResource("2_mesh")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 1.55, 0)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxBody")
+
+[node name="HitBox" type="Area3D" parent="."]
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="HitBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxArea")

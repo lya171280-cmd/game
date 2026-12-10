@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://btrackchunk01"]
+
+[ext_resource type="Script" path="res://scripts/game/track_chunk.gd" id="1_chunk"]
+[ext_resource type="PackedScene" path="res://assets/models/platform-large.glb" id="2_floor"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(7.2, 0.6, 24.0)
+
+[node name="TrackChunk" type="Node3D"]
+script = ExtResource("1_chunk")
+
+[node name="Floor" parent="." instance=ExtResource("2_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="FloorShape" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -12)
+shape = SubResource("BoxShape3D_floor")

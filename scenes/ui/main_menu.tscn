@@ -1,0 +1,180 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmainmenu001"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.054902, 0.070588, 0.133333, 1)
+
+[node name="Gradient" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.101961, 0.070588, 0.156863, 1)
+
+[node name="Vignette" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 72
+
+[node name="Box" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647059, 0.294118, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 92
+text = "SUN RUNNER"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.878431, 0.678431, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "ENDLESS • THREE LANES • ONE SUNSET"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/Box"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="BestCard" type="PanelContainer" parent="Margin/Box/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="V" type="VBoxContainer" parent="Margin/Box/StatsRow/BestCard"]
+layout_mode = 2
+
+[node name="BestCaption" type="Label" parent="Margin/Box/StatsRow/BestCard/V"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.760784, 0.529412, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "BEST"
+horizontal_alignment = 1
+
+[node name="BestScore" type="Label" parent="Margin/Box/StatsRow/BestCard/V"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 46
+text = "0"
+horizontal_alignment = 1
+
+[node name="CoinsCard" type="PanelContainer" parent="Margin/Box/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="V" type="VBoxContainer" parent="Margin/Box/StatsRow/CoinsCard"]
+layout_mode = 2
+
+[node name="CoinsCaption" type="Label" parent="Margin/Box/StatsRow/CoinsCard/V"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.760784, 0.529412, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "COINS"
+horizontal_alignment = 1
+
+[node name="Coins" type="Label" parent="Margin/Box/StatsRow/CoinsCard/V"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.847059, 0.313726, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 46
+text = "0"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Margin/Box"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "PLAY"
+
+[node name="LeaderboardButton" type="Button" parent="Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "LEADERBOARD"
+
+[node name="SettingsButton" type="Button" parent="Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RunnerName" type="Label" parent="Margin/Box/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Runner"
+horizontal_alignment = 1
+
+[node name="NameButton" type="Button" parent="Margin/Box/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "EDIT"
+
+[node name="OnlineBadge" type="Label" parent="Margin/Box/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "OFFLINE"
+vertical_alignment = 1

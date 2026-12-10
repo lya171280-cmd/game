@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://brunscene0001"]
+
+[ext_resource type="Script" path="res://scripts/game/run_controller.gd" id="1_run"]
+[ext_resource type="PackedScene" path="res://scenes/game/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/game/track_manager.gd" id="3_track"]
+[ext_resource type="Shader" path="res://shaders/sky_gradient.gdshader" id="4_sky"]
+[ext_resource type="Shader" path="res://shaders/speed_lines.gdshader" id="5_speed"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="6_touch"]
+
+[sub_resource type="ShaderMaterial" id="SkyMat"]
+shader = ExtResource("4_sky")
+shader_parameter/top_color = Color(0.113725, 0.133333, 0.309804, 1)
+shader_parameter/horizon_color = Color(1, 0.521569, 0.239216, 1)
+shader_parameter/sun_color = Color(1, 0.870588, 0.549020, 1)
+shader_parameter/sun_size = 0.09
+shader_parameter/horizon_softness = 0.18
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(1, 0.760784, 0.541176, 1)
+ambient_light_energy = 0.85
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.12
+fog_enabled = true
+fog_light_color = Color(0.968627, 0.647059, 0.435294, 1)
+fog_density = 0.006
+adjustment_enabled = true
+adjustment_saturation = 1.12
+adjustment_contrast = 1.04
+
+[node name="Run" type="Node3D"]
+script = ExtResource("1_run")
+camera_height = 4.2
+camera_distance = 7.4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-32, 28, 0)
+light_color = Color(1, 0.850980, 0.686275, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 7.4)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.980067, 0.198669, 0, -0.198669, 0.980067, 0, 0, 0)
+fov = 68.0
+near = 0.1
+far = 220.0
+
+[node name="Track" type="Node3D" parent="."]
+script = ExtResource("3_track")
+player_path = NodePath("../Player")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="TouchControls" parent="." instance=ExtResource("6_touch")]

@@ -1,0 +1,150 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgameover001"]
+
+[ext_resource type="Script" path="res://scripts/ui/game_over.gd" id="1_script"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.054902, 0.070588, 0.133333, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 80
+
+[node name="Box" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.501961, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 64
+text = "RUN OVER"
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 110
+text = "0"
+horizontal_alignment = 1
+
+[node name="NewBest" type="Label" parent="Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "NEW BEST!"
+horizontal_alignment = 1
+
+[node name="Breakdown" type="PanelContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="Margin/Box/Breakdown"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="BestCaption" type="Label" parent="Margin/Box/Breakdown/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.85098, 0.901961, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "BEST"
+horizontal_alignment = 1
+
+[node name="BestValue" type="Label" parent="Margin/Box/Breakdown/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647059, 0.294118, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "0"
+horizontal_alignment = 1
+
+[node name="CoinsCaption" type="Label" parent="Margin/Box/Breakdown/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.85098, 0.901961, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "COINS"
+horizontal_alignment = 1
+
+[node name="CoinsValue" type="Label" parent="Margin/Box/Breakdown/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.847059, 0.313726, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "0"
+horizontal_alignment = 1
+
+[node name="DistanceCaption" type="Label" parent="Margin/Box/Breakdown/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.85098, 0.901961, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "DISTANCE"
+horizontal_alignment = 1
+
+[node name="DistanceValue" type="Label" parent="Margin/Box/Breakdown/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.878431, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "0 m"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "RUN AGAIN"
+
+[node name="ShareButton" type="Button" parent="Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SHARE"
+
+[node name="MenuButton" type="Button" parent="Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"

@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://bplayerscene1"]
+
+[ext_resource type="Script" path="res://scripts/game/runner_player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://assets/models/character.glb" id="2_char"]
+
+[sub_resource type="CapsuleShape3D" id="Cap"]
+radius = 0.34
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="TrailMat"]
+albedo_color = Color(1, 0.756863, 0.380392, 0.55)
+transparency = 1
+shading_mode = 0
+billboard_mode = 1
+
+[sub_resource type="Curve" id="Curve"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTex"]
+curve = SubResource("Curve")
+
+[sub_resource type="ParticleProcessMaterial" id="PMat"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.22
+direction = Vector3(0, 0, 1)
+spread = 8.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 1.2, 0)
+scale_min = 0.5
+scale_max = 1.1
+scale_curve = SubResource("CurveTex")
+color = Color(1, 0.729412, 0.349020, 0.75)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("Cap")
+
+[node name="Character" parent="." instance=ExtResource("2_char")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ParticlesTrail" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.55)
+amount = 22
+lifetime = 0.45
+local_coords = false
+process_material = SubResource("PMat")

@@ -1,0 +1,14 @@
+# Godot import cache & build output
+.godot/
+export/
+*.translation
+# Local tooling / secrets
+.env
+*.keystore
+*.jks
+!export/debug.keystore
+__pycache__/
+*.pyc
+# OS noise
+.DS_Store
+Thumbs.db
