@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/game/run_controller.gd" id="1_run"]
 [ext_resource type="PackedScene" path="res://scenes/game/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/game/track_manager.gd" id="3_track"]
-[ext_resource type="Shader" path="res://shaders/sky_gradient.gdshader" id="4_sky"]
+[ext_resource type="Shader" path="res://shaders/sky_gradient.gdshader" uid="uid://2p7e69skib2b3" id="4_sky"]
 [ext_resource type="Shader" path="res://shaders/speed_lines.gdshader" id="5_speed"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="6_touch"]
 

@@ -41,7 +41,7 @@ func _fail(label: String, detail: String = "") -> void:
 
 func _check_autoloads() -> void:
 	for name in ["Game", "SaveGame", "Audio", "Net", "UI"]:
-		if root.has_node("/root/" + name):
+		if get_tree().root.has_node("/root/" + name):
 			_ok("autoload " + name)
 		else:
 			_fail("autoload missing", name)
