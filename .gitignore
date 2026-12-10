@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.tmp
+
+# Build outputs / secrets
+build/
+keys/
+*.keystore
+*.apk
+*.aab
+
+# OS
+.DS_Store
