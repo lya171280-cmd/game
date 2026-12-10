@@ -10,6 +10,9 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   GODOT_VERSION: "4.7.2"
   EXPORT_NAME: "Android ARM64"
@@ -87,6 +90,9 @@ jobs:
       - name: Import project
         run: ~/godot/godot --headless --path . --import || true
 
+      - name: Headless smoke test
+        run: ~/godot/godot --headless --path . --script tools/smoke_test.gd
+
       - name: Export APK
         run: |
           set -euo pipefail
@@ -109,11 +115,27 @@ jobs:
             export/SHA256SUMS.txt
           if-no-files-found: error
 
-      - name: Attach APK to release
-        if: startsWith(github.ref, 'refs/tags/v')
+      # Always publish a downloadable release. A version tag produces a proper
+      # release; any other run refreshes the rolling "android-latest" prerelease
+      # so the newest APK is always one click away from the repo's Releases page.
+      - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'android-latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && format('SUN RUNNER {0}', github.ref_name) || 'SUN RUNNER — latest Android build' }}
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+          make_latest: false
+          overwrite_files: true
+          body: |
+            Automated Android build of **SUN RUNNER**.
+
+            - Commit: `${{ github.sha }}`
+            - Branch: `${{ github.ref_name }}`
+            - Package: `com.sunrunner.game` — arm64-v8a debug build
+            - Built with Godot 4.7.2 + Android SDK 35 (CI)
+
+            Install with `adb install sun_runner.apk`, or copy the APK to a device
+            and allow installs from unknown sources.
           files: |
             export/sun_runner.apk
             export/SHA256SUMS.txt
-          generate_release_notes: true
