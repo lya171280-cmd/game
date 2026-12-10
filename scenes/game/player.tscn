@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bplayerscene1"]
+[gd_scene load_steps=8 format=3 uid="uid://bplayerscene1"]
 
 [ext_resource type="Script" path="res://scripts/game/runner_player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://assets/models/character.glb" id="2_char"]
