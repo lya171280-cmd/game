@@ -90,6 +90,16 @@ jobs:
       - name: Import project
         run: ~/godot/godot --headless --path . --import || true
 
+      - name: Report screenshots inline (annotations)
+        if: always()
+        shell: bash
+        run: |
+          for f in docs/screenshots/*.png; do
+            [ -e "$f" ] || continue
+            b64=$(base64 -w0 "$f")
+            echo "::warning title=screenshot $(basename "$f")::$b64"
+          done
+
       - name: Static checks (preloads, scene paths, load_steps)
         run: python3 tools/check_scripts.py --github
 
